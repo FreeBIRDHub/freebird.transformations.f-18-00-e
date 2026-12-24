@@ -1,0 +1,2954 @@
+ROUTINE_ID,DOCUMENT_URL,ROUTINE_TYPE,MAINTENANCE_AGENCY_ID,NAME,CODE,DESCRIPTION,ALGORITHM,ANNEX,VALID_FROM,VALID_TO
+R_F_18.00.e,,GEN,FREEBIRD,R_F_18.00.e,R_F_18.00.e,Generating F_18.00.e - Information on performing and non-performing exposures (V),"Update TableCube
+set
+INSTRMNT_TYP_PRDCT = INSTRMNT_TYP_PRDCT,
+INSTTTNL_SCTR = INSTTTNL_SCTR,
+PRVSNS_OFF_BLNC_SHT = PRVSNS_OFF_BLNC_SHT,
+NMNL_AMNT = NMNL_AMNT,
+PRFRMNG_STTS = PRFRMNG_STTS,
+IMPRMNT_STTS = IMPRMNT_STTS,
+DFLT_STTS = DFLT_STTS;",,2026-03-01,9999-12-31
+R_F_18.00.e_ALL,,GEN,FREEBIRD,R_F_18.00.e_ALL,R_F_18.00.e_ALL,Generating common rules for F_18.00.e - Information on performing and non-performing exposures (V),"Select *
+where
+FNRP_RPRTNG_SCHM in 
+(
+FNRP_RPRTNG_SCHM_1, 
+FNRP_RPRTNG_SCHM_2, 
+FNRP_RPRTNG_SCHM_3
+);",,2026-03-01,9999-12-31
+R_F_18.00.e_C0010,,GEN,FREEBIRD,R_F_18.00.e_C0010,R_F_18.00.e_C0010,Generating F_18.00.e - Gross carrying amount/Nominal amount,"Update DataPointCube
+set
+NMNL_AMNT = NMNL_AMNT
+where
+NMNL_AMNT > 0;",,2026-03-01,9999-12-31
+R_F_18.00.e_C0020,,GEN,FREEBIRD,R_F_18.00.e_C0020,R_F_18.00.e_C0020,Generating F_18.00.e - Gross carrying amount/Nominal amount: Performing,"Update DataPointCube
+set
+PRFRMNG_STTS = CRDT_QLTY_11,
+NMNL_AMNT = NMNL_AMNT
+where
+PRFRMNG_STTS = CRDT_QLTY_11
+and NMNL_AMNT > 0;",,2026-03-01,9999-12-31
+R_F_18.00.e_C0056,,GEN,FREEBIRD,R_F_18.00.e_C0056,R_F_18.00.e_C0056,Generating F_18.00.e - Gross carrying amount/Nominal amount: Performing: Of which: Instruments without significant increase in credit risk since initial recognition (Stage 1),"Update DataPointCube
+set
+PRFRMNG_STTS = CRDT_QLTY_11,
+IMPRMNT_STTS = CRDT_QLTY_23,
+NMNL_AMNT = NMNL_AMNT
+where
+PRFRMNG_STTS = CRDT_QLTY_11
+and IMPRMNT_STTS = CRDT_QLTY_23
+and NMNL_AMNT > 0;",,2026-03-01,9999-12-31
+R_F_18.00.e_C0057,,GEN,FREEBIRD,R_F_18.00.e_C0057,R_F_18.00.e_C0057,Generating F_18.00.e - Gross carrying amount/Nominal amount: Performing: Of which: Instruments with significant increase in credit risk since initial recognition but not credit-impaired (Stage 2),"Update DataPointCube
+set
+PRFRMNG_STTS = CRDT_QLTY_11,
+IMPRMNT_STTS = CRDT_QLTY_24,
+NMNL_AMNT = NMNL_AMNT
+where
+PRFRMNG_STTS = CRDT_QLTY_11
+and IMPRMNT_STTS = CRDT_QLTY_24
+and NMNL_AMNT > 0;",,2026-03-01,9999-12-31
+R_F_18.00.e_C0058,,GEN,FREEBIRD,R_F_18.00.e_C0058,R_F_18.00.e_C0058,Generating F_18.00.e - Gross carrying amount/Nominal amount: Performing: Of which: purchased or originated credit-impaired financial assets,"Update DataPointCube
+set
+PRFRMNG_STTS = CRDT_QLTY_11,
+IMPRMNT_STTS = CRDT_QLTY_27,
+NMNL_AMNT = NMNL_AMNT
+where
+PRFRMNG_STTS = CRDT_QLTY_11
+and IMPRMNT_STTS = CRDT_QLTY_27
+and NMNL_AMNT > 0;",,2026-03-01,9999-12-31
+R_F_18.00.e_C0060,,GEN,FREEBIRD,R_F_18.00.e_C0060,R_F_18.00.e_C0060,Generating F_18.00.e - Gross carrying amount/Nominal amount: Non-performing,"Update DataPointCube
+set
+PRFRMNG_STTS = CRDT_QLTY_1,
+NMNL_AMNT = NMNL_AMNT
+where
+PRFRMNG_STTS = CRDT_QLTY_1
+and NMNL_AMNT > 0;",,2026-03-01,9999-12-31
+R_F_18.00.e_C0109,,GEN,FREEBIRD,R_F_18.00.e_C0109,R_F_18.00.e_C0109,Generating F_18.00.e - Gross carrying amount/Nominal amount: Non-performing: Of which: Instruments with significant increase in credit risk since initial recognition but not credit-impaired (Stage 2),"Update DataPointCube
+set
+PRFRMNG_STTS = CRDT_QLTY_1,
+IMPRMNT_STTS = CRDT_QLTY_24,
+NMNL_AMNT = NMNL_AMNT
+where
+PRFRMNG_STTS = CRDT_QLTY_1
+and IMPRMNT_STTS = CRDT_QLTY_24
+and NMNL_AMNT > 0;",,2026-03-01,9999-12-31
+R_F_18.00.e_C0110,,GEN,FREEBIRD,R_F_18.00.e_C0110,R_F_18.00.e_C0110,Generating F_18.00.e - Gross carrying amount/Nominal amount: Non-performing: Of which: defaulted,"Update DataPointCube
+set
+PRFRMNG_STTS = CRDT_QLTY_1,
+DFLT_STTS = CRDT_QLTY_6,
+NMNL_AMNT = NMNL_AMNT
+where
+PRFRMNG_STTS = CRDT_QLTY_1
+and DFLT_STTS_DRVD = CRDT_QLTY_6
+and NMNL_AMNT > 0;",,2026-03-01,9999-12-31
+R_F_18.00.e_C0121,,GEN,FREEBIRD,R_F_18.00.e_C0121,R_F_18.00.e_C0121,Generating F_18.00.e - Gross carrying amount/Nominal amount: Non-performing: Of which: Credit-impaired instruments (Stage 3),"Update DataPointCube
+set
+PRFRMNG_STTS = CRDT_QLTY_1,
+IMPRMNT_STTS = CRDT_QLTY_25,
+NMNL_AMNT = NMNL_AMNT
+where
+PRFRMNG_STTS = CRDT_QLTY_1
+and IMPRMNT_STTS = CRDT_QLTY_25
+and NMNL_AMNT > 0;",,2026-03-01,9999-12-31
+R_F_18.00.e_C0900,,GEN,FREEBIRD,R_F_18.00.e_C0900,R_F_18.00.e_C0900,Generating F_18.00.e - Gross carrying amount/Nominal amount: Non-performing: Of which: purchased or originated credit-impaired financial assets,"Update DataPointCube
+set
+PRFRMNG_STTS = CRDT_QLTY_1,
+IMPRMNT_STTS = CRDT_QLTY_27,
+NMNL_AMNT = NMNL_AMNT
+where
+PRFRMNG_STTS = CRDT_QLTY_1
+and IMPRMNT_STTS = CRDT_QLTY_27
+and NMNL_AMNT > 0;",,2026-03-01,9999-12-31
+R_F_18.00.e_R0340,,GEN,FREEBIRD,R_F_18.00.e_R0340,R_F_18.00.e_R0340,Generating F_18.00.e - OFF-BALANCE SHEET EXPOSURES: Loan commitments given,"SUM(R0350, R0360, R0370, R0380, R0390, R0400)",,2026-03-01,9999-12-31
+R_F_18.00.e_R0350,,GEN,FREEBIRD,R_F_18.00.e_R0350,R_F_18.00.e_R0350,Generating F_18.00.e - OFF-BALANCE SHEET EXPOSURES: Loan commitments given: Central banks,"Update DataPointCube
+set
+INSTRMNT_TYP_PRDCT = TYP_INSTRMNT_910,
+INSTTTNL_SCTR = INSTTTNL_SCTR_S121
+where
+(
+(
+INSTRMNT_TYP_PRDCT = TYP_INSTRMNT_1011
+and TYP_CMMTMNT = TYP_CMMTMNT_1
+and INSTRMNT_RL_TYP in (ABSTRCT_INSTRMNT_RL_TYP_501, ABSTRCT_INSTRMNT_RL_TYP_502)
+)
+or
+CRDT_FCLTY_TYP = TYP_CMMTMNT_20 
+)
+and
+(
+ENTTY_RL_TYP = ENTTY_RL_TYP_28
+and INSTTTNL_SCTR = INSTTTNL_SCTR_S121);",,2026-03-01,9999-12-31
+R_F_18.00.e_R0360,,GEN,FREEBIRD,R_F_18.00.e_R0360,R_F_18.00.e_R0360,Generating F_18.00.e - OFF-BALANCE SHEET EXPOSURES: Loan commitments given: General governments,"Update DataPointCube
+set
+INSTRMNT_TYP_PRDCT = TYP_INSTRMNT_910,
+INSTTTNL_SCTR  = INSTTTNL_SCTR_S13_IO
+where
+(
+(
+INSTRMNT_TYP_PRDCT = TYP_INSTRMNT_1011
+and TYP_CMMTMNT = TYP_CMMTMNT_1
+and INSTRMNT_RL_TYP in (ABSTRCT_INSTRMNT_RL_TYP_501, ABSTRCT_INSTRMNT_RL_TYP_502)
+)
+or
+CRDT_FCLTY_TYP = TYP_CMMTMNT_20 
+)
+and
+(
+ENTTY_RL_TYP = ENTTY_RL_TYP_28
+and  INSTTTNL_SCTR in (INSTTTNL_SCTR_S1311, INSTTTNL_SCTR_S1312, INSTTTNL_SCTR_S1313, INSTTTNL_SCTR_S1314, INSTTTNL_SCTR_IO
+);",,2026-03-01,9999-12-31
+R_F_18.00.e_R0370,,GEN,FREEBIRD,R_F_18.00.e_R0370,R_F_18.00.e_R0370,Generating F_18.00.e - OFF-BALANCE SHEET EXPOSURES: Loan commitments given: Credit institutions,"Update DataPointCube
+set
+INSTRMNT_TYP_PRDCT = TYP_INSTRMNT_910,
+INSTTTNL_SCTR  = INSTTTNL_SCTR_S122_A
+where
+(
+(
+INSTRMNT_TYP_PRDCT = TYP_INSTRMNT_1011
+and TYP_CMMTMNT = TYP_CMMTMNT_1
+and INSTRMNT_RL_TYP in (ABSTRCT_INSTRMNT_RL_TYP_501, ABSTRCT_INSTRMNT_RL_TYP_502)
+)
+or
+CRDT_FCLTY_TYP = TYP_CMMTMNT_20 
+)
+and
+(
+ENTTY_RL_TYP = ENTTY_RL_TYP_28
+and (INSTTTNL_SCTR in (INSTTTNL_SCTR_S122_A_1, INSTTTNL_SCTR_S122_A_2)
+or MLTLTRL_DVLPMNT_BNK_INDCTR = MLTLTRL_DVLPMNT_BNK_INDCTR_1)
+);",,2026-03-01,9999-12-31
+R_F_18.00.e_R0380,,GEN,FREEBIRD,R_F_18.00.e_R0380,R_F_18.00.e_R0380,Generating F_18.00.e - OFF-BALANCE SHEET EXPOSURES: Loan commitments given: Other financial corporations,"Update DataPointCube
+set
+INSTRMNT_TYP_PRDCT = TYP_INSTRMNT_910,
+INSTTTNL_SCTR  = INSTTTNL_SCTR_S12
+where
+(
+(
+INSTRMNT_TYP_PRDCT = TYP_INSTRMNT_1011
+and TYP_CMMTMNT = TYP_CMMTMNT_1
+and INSTRMNT_RL_TYP in (ABSTRCT_INSTRMNT_RL_TYP_501, ABSTRCT_INSTRMNT_RL_TYP_502)
+)
+or
+CRDT_FCLTY_TYP = TYP_CMMTMNT_20 
+)
+and
+(
+ENTTY_RL_TYP = ENTTY_RL_TYP_28
+and INSTTTNL_SCTR in (INSTTTNL_SCTR_S124, INSTTTNL_SCTR_S128, INSTTTNL_SCTR_S129, INSTTTNL_SCTR_S123, INSTTTNL_SCTR_S127, INSTTTNL_SCTR_S125_I, INSTTTNL_SCTR_S125_C, INSTTTNL_SCTR_S125_A, INSTTTNL_SCTR_S125_E, INSTTTNL_SCTR_S125_D, INSTTTNL_SCTR_S125_B, INSTTTNL_SCTR_S125_W, INSTTTNL_SCTR_S122_B1, INSTTTNL_SCTR_S122_B2
+);",,2026-03-01,9999-12-31
+R_F_18.00.e_R0390,,GEN,FREEBIRD,R_F_18.00.e_R0390,R_F_18.00.e_R0390,Generating F_18.00.e - OFF-BALANCE SHEET EXPOSURES: Loan commitments given: Non-financial corporations,"Update DataPointCube
+set
+INSTRMNT_TYP_PRDCT = TYP_INSTRMNT_910,
+INSTTTNL_SCTR = INSTTTNL_SCTR_S11
+where
+(
+(
+INSTRMNT_TYP_PRDCT = TYP_INSTRMNT_1011
+and TYP_CMMTMNT = TYP_CMMTMNT_1
+and INSTRMNT_RL_TYP in (ABSTRCT_INSTRMNT_RL_TYP_501, ABSTRCT_INSTRMNT_RL_TYP_502)
+)
+or
+CRDT_FCLTY_TYP = TYP_CMMTMNT_20 
+)
+and
+(
+ENTTY_RL_TYP = ENTTY_RL_TYP_28
+and INSTTTNL_SCTR = INSTTTNL_SCTR_S11
+);",,2026-03-01,9999-12-31
+R_F_18.00.e_R0400,,GEN,FREEBIRD,R_F_18.00.e_R0400,R_F_18.00.e_R0400,Generating F_18.00.e - OFF-BALANCE SHEET EXPOSURES: Loan commitments given: Households,"Update DataPointCube
+set
+INSTRMNT_TYP_PRDCT = TYP_INSTRMNT_910,
+INSTTTNL_SCTR = INSTTTNL_SCTR_S1_A
+where
+(
+(
+INSTRMNT_TYP_PRDCT = TYP_INSTRMNT_1011
+and TYP_CMMTMNT = TYP_CMMTMNT_1
+and INSTRMNT_RL_TYP in (ABSTRCT_INSTRMNT_RL_TYP_501, ABSTRCT_INSTRMNT_RL_TYP_502)
+)
+or
+CRDT_FCLTY_TYP = TYP_CMMTMNT_20 
+)
+and
+(
+ENTTY_RL_TYP = ENTTY_RL_TYP_28
+and INSTTTNL_SCTR in (INSTTTNL_SCTR_S14_A, INSTTTNL_SCTR_S14_B, INSTTTNL_SCTR_S15)
+);",,2026-03-01,9999-12-31
+R_F_18.00.e_R0410,,GEN,FREEBIRD,R_F_18.00.e_R0410,R_F_18.00.e_R0410,Generating F_18.00.e - OFF-BALANCE SHEET EXPOSURES: Financial guarantees given,"SUM(R0420, R0430, R0440, R0450, R0460, R0470)",,2026-03-01,9999-12-31
+R_F_18.00.e_R0420,,GEN,FREEBIRD,R_F_18.00.e_R0420,R_F_18.00.e_R0420,Generating F_18.00.e - OFF-BALANCE SHEET EXPOSURES: Financial guarantees given: Central banks,"Update DataPointCube
+set
+INSTRMNT_TYP_PRDCT = TYP_INSTRMNT_920,
+INSTTTNL_SCTR = INSTTTNL_SCTR_S121
+where
+(
+INSTRMNT_TYP_PRDCT in (TYP_INSTRMNT_13, TYP_INSTRMNT_14, TYP_INSTRMNT_6, TYP_INSTRMNT_7, TYP_INSTRMNT_9)
+or
+(
+INSTRMNT_TYP_PRDCT in (TYP_INSTRMNT_5, TYP_INSTRMNT_8, TYP_INSTRMNT_10)
+and TYP_RSK = TYP_RSK_4
+)
+)
+and INSTRMNT_RL_TYP in (ABSTRCT_INSTRMNT_RL_TYP_501, ABSTRCT_INSTRMNT_RL_TYP_502)
+and ENTTY_RL_TYP = ENTTY_RL_TYP_36
+and INSTTTNL_SCTR = INSTTTNL_SCTR_S121;",,2026-03-01,9999-12-31
+R_F_18.00.e_R0430,,GEN,FREEBIRD,R_F_18.00.e_R0430,R_F_18.00.e_R0430,Generating F_18.00.e - OFF-BALANCE SHEET EXPOSURES: Financial guarantees given: General governments,"Update DataPointCube
+set
+INSTRMNT_TYP_PRDCT = TYP_INSTRMNT_920,
+INSTTTNL_SCTR  = INSTTTNL_SCTR_S13_IO
+where
+(
+INSTRMNT_TYP_PRDCT in (TYP_INSTRMNT_13, TYP_INSTRMNT_14, TYP_INSTRMNT_6, TYP_INSTRMNT_7, TYP_INSTRMNT_9)
+or
+(
+INSTRMNT_TYP_PRDCT in (TYP_INSTRMNT_5, TYP_INSTRMNT_8, TYP_INSTRMNT_10)
+and TYP_RSK = TYP_RSK_4
+)
+)
+and INSTRMNT_RL_TYP in (ABSTRCT_INSTRMNT_RL_TYP_501, ABSTRCT_INSTRMNT_RL_TYP_502)
+and ENTTY_RL_TYP = ENTTY_RL_TYP_36
+and  INSTTTNL_SCTR in (INSTTTNL_SCTR_S1311, INSTTTNL_SCTR_S1312, INSTTTNL_SCTR_S1313, INSTTTNL_SCTR_S1314, INSTTTNL_SCTR_IO);",,2026-03-01,9999-12-31
+R_F_18.00.e_R0440,,GEN,FREEBIRD,R_F_18.00.e_R0440,R_F_18.00.e_R0440,Generating F_18.00.e - OFF-BALANCE SHEET EXPOSURES: Financial guarantees given: Credit institutions,"Update DataPointCube
+set
+INSTRMNT_TYP_PRDCT = TYP_INSTRMNT_920,
+INSTTTNL_SCTR  = INSTTTNL_SCTR_S122_A
+where
+(
+INSTRMNT_TYP_PRDCT in (TYP_INSTRMNT_13, TYP_INSTRMNT_14, TYP_INSTRMNT_6, TYP_INSTRMNT_7, TYP_INSTRMNT_9)
+or
+(
+INSTRMNT_TYP_PRDCT in (TYP_INSTRMNT_5, TYP_INSTRMNT_8, TYP_INSTRMNT_10)
+and TYP_RSK = TYP_RSK_4
+)
+)
+and INSTRMNT_RL_TYP in (ABSTRCT_INSTRMNT_RL_TYP_501, ABSTRCT_INSTRMNT_RL_TYP_502)
+and ENTTY_RL_TYP = ENTTY_RL_TYP_36
+and (INSTTTNL_SCTR in (INSTTTNL_SCTR_S122_A_1, INSTTTNL_SCTR_S122_A_2)
+or MLTLTRL_DVLPMNT_BNK_INDCTR = MLTLTRL_DVLPMNT_BNK_INDCTR_1);",,2026-03-01,9999-12-31
+R_F_18.00.e_R0450,,GEN,FREEBIRD,R_F_18.00.e_R0450,R_F_18.00.e_R0450,Generating F_18.00.e - OFF-BALANCE SHEET EXPOSURES: Financial guarantees given: Other financial corporations,"Update DataPointCube
+set
+INSTRMNT_TYP_PRDCT = TYP_INSTRMNT_920,
+INSTTTNL_SCTR  = INSTTTNL_SCTR_S12
+where
+(
+INSTRMNT_TYP_PRDCT in (TYP_INSTRMNT_13, TYP_INSTRMNT_14, TYP_INSTRMNT_6, TYP_INSTRMNT_7, TYP_INSTRMNT_9)
+or
+(
+INSTRMNT_TYP_PRDCT in (TYP_INSTRMNT_5, TYP_INSTRMNT_8, TYP_INSTRMNT_10)
+and TYP_RSK = TYP_RSK_4
+)
+)
+and INSTRMNT_RL_TYP in (ABSTRCT_INSTRMNT_RL_TYP_501, ABSTRCT_INSTRMNT_RL_TYP_502)
+and ENTTY_RL_TYP = ENTTY_RL_TYP_36
+and INSTTTNL_SCTR in (INSTTTNL_SCTR_S124, INSTTTNL_SCTR_S128, INSTTTNL_SCTR_S129, INSTTTNL_SCTR_S123, INSTTTNL_SCTR_S127, INSTTTNL_SCTR_S125_I, INSTTTNL_SCTR_S125_C, INSTTTNL_SCTR_S125_A, INSTTTNL_SCTR_S125_E, INSTTTNL_SCTR_S125_D, INSTTTNL_SCTR_S125_B, INSTTTNL_SCTR_S125_W, INSTTTNL_SCTR_S122_B1, INSTTTNL_SCTR_S122_B2);",,2026-03-01,9999-12-31
+R_F_18.00.e_R0460,,GEN,FREEBIRD,R_F_18.00.e_R0460,R_F_18.00.e_R0460,Generating F_18.00.e - OFF-BALANCE SHEET EXPOSURES: Financial guarantees given: Non-financial corporations,"Update DataPointCube
+set
+INSTRMNT_TYP_PRDCT = TYP_INSTRMNT_920,
+INSTTTNL_SCTR = INSTTTNL_SCTR_S11
+where
+(
+INSTRMNT_TYP_PRDCT in (TYP_INSTRMNT_13, TYP_INSTRMNT_14, TYP_INSTRMNT_6, TYP_INSTRMNT_7, TYP_INSTRMNT_9)
+or
+(
+INSTRMNT_TYP_PRDCT in (TYP_INSTRMNT_5, TYP_INSTRMNT_8, TYP_INSTRMNT_10)
+and TYP_RSK = TYP_RSK_4
+)
+)
+and INSTRMNT_RL_TYP in (ABSTRCT_INSTRMNT_RL_TYP_501, ABSTRCT_INSTRMNT_RL_TYP_502)
+and ENTTY_RL_TYP = ENTTY_RL_TYP_36
+and INSTTTNL_SCTR = INSTTTNL_SCTR_S11;",,2026-03-01,9999-12-31
+R_F_18.00.e_R0470,,GEN,FREEBIRD,R_F_18.00.e_R0470,R_F_18.00.e_R0470,Generating F_18.00.e - OFF-BALANCE SHEET EXPOSURES: Financial guarantees given: Households,"Update DataPointCube
+set
+INSTRMNT_TYP_PRDCT = TYP_INSTRMNT_920,
+INSTTTNL_SCTR = INSTTTNL_SCTR_S1_A
+where
+(
+INSTRMNT_TYP_PRDCT in (TYP_INSTRMNT_13, TYP_INSTRMNT_14, TYP_INSTRMNT_6, TYP_INSTRMNT_7, TYP_INSTRMNT_9)
+or
+(
+INSTRMNT_TYP_PRDCT in (TYP_INSTRMNT_5, TYP_INSTRMNT_8, TYP_INSTRMNT_10)
+and TYP_RSK = TYP_RSK_4
+)
+)
+and INSTRMNT_RL_TYP in (ABSTRCT_INSTRMNT_RL_TYP_501, ABSTRCT_INSTRMNT_RL_TYP_502)
+and ENTTY_RL_TYP = ENTTY_RL_TYP_36
+and INSTTTNL_SCTR in (INSTTTNL_SCTR_S14_A, INSTTTNL_SCTR_S14_B, INSTTTNL_SCTR_S15);",,2026-03-01,9999-12-31
+R_F_18.00.e_R0480,,GEN,FREEBIRD,R_F_18.00.e_R0480,R_F_18.00.e_R0480,Generating F_18.00.e - OFF-BALANCE SHEET EXPOSURES: Other Commitments given,"SUM(R0490, R0500, R0510, R0520, R0530, R0540)",,2026-03-01,9999-12-31
+R_F_18.00.e_R0490,,GEN,FREEBIRD,R_F_18.00.e_R0490,R_F_18.00.e_R0490,Generating F_18.00.e - OFF-BALANCE SHEET EXPOSURES: Other Commitments given: Central banks,"Update DataPointCube
+set
+INSTRMNT_TYP_PRDCT =  TYP_INSTRMNT_930,
+INSTTTNL_SCTR = INSTTTNL_SCTR_S121
+where
+(
+(
+INSTRMNT_TYP_PRDCT =  TYP_INSTRMNT_1011
+and TYP_CMMTMNT in (TYP_CMMTMNT_6, TYP_CMMTMNT_3, TYP_CMMTMNT_8, TYP_CMMTMNT_2, TYP_CMMTMNT_9, TYP_CMMTMNT_7, TYP_CMMTMNT_5, TYP_CMMTMNT_4)
+and INSTRMNT_RL_TYP in (ABSTRCT_INSTRMNT_RL_TYP_501, ABSTRCT_INSTRMNT_RL_TYP_502)
+)
+or
+CRDT_FCLTY_TYP = TYP_CMMTMNT_21 
+);
+and
+(
+ENTTY_RL_TYP = ENTTY_RL_TYP_28
+and INSTTTNL_SCTR = INSTTTNL_SCTR_S121
+);",,2026-03-01,9999-12-31
+R_F_18.00.e_R0500,,GEN,FREEBIRD,R_F_18.00.e_R0500,R_F_18.00.e_R0500,Generating F_18.00.e - OFF-BALANCE SHEET EXPOSURES: Other Commitments given: General governments,"Update DataPointCube
+set
+INSTRMNT_TYP_PRDCT =  TYP_INSTRMNT_930,
+INSTTTNL_SCTR  = INSTTTNL_SCTR_S13_IO
+where
+(
+(
+INSTRMNT_TYP_PRDCT =  TYP_INSTRMNT_1011
+and TYP_CMMTMNT in (TYP_CMMTMNT_6, TYP_CMMTMNT_3, TYP_CMMTMNT_8, TYP_CMMTMNT_2, TYP_CMMTMNT_9, TYP_CMMTMNT_7, TYP_CMMTMNT_5, TYP_CMMTMNT_4)
+and INSTRMNT_RL_TYP in (ABSTRCT_INSTRMNT_RL_TYP_501, ABSTRCT_INSTRMNT_RL_TYP_502)
+)
+or
+CRDT_FCLTY_TYP = TYP_CMMTMNT_21 
+)
+and
+(
+ENTTY_RL_TYP = ENTTY_RL_TYP_28
+and  INSTTTNL_SCTR in (INSTTTNL_SCTR_S1311, INSTTTNL_SCTR_S1312, INSTTTNL_SCTR_S1313, INSTTTNL_SCTR_S1314, INSTTTNL_SCTR_IO)
+);",,2026-03-01,9999-12-31
+R_F_18.00.e_R0510,,GEN,FREEBIRD,R_F_18.00.e_R0510,R_F_18.00.e_R0510,Generating F_18.00.e - OFF-BALANCE SHEET EXPOSURES: Other Commitments given: Credit institutions,"Update DataPointCube
+set
+INSTRMNT_TYP_PRDCT =  TYP_INSTRMNT_930,
+INSTTTNL_SCTR  = INSTTTNL_SCTR_S122_A
+where
+(
+(
+INSTRMNT_TYP_PRDCT =  TYP_INSTRMNT_1011
+and TYP_CMMTMNT in (TYP_CMMTMNT_6, TYP_CMMTMNT_3, TYP_CMMTMNT_8, TYP_CMMTMNT_2, TYP_CMMTMNT_9, TYP_CMMTMNT_7, TYP_CMMTMNT_5, TYP_CMMTMNT_4)
+and INSTRMNT_RL_TYP in (ABSTRCT_INSTRMNT_RL_TYP_501, ABSTRCT_INSTRMNT_RL_TYP_502)
+)
+or
+CRDT_FCLTY_TYP = TYP_CMMTMNT_21 
+)
+and
+(
+ENTTY_RL_TYP = ENTTY_RL_TYP_28
+and (INSTTTNL_SCTR in (INSTTTNL_SCTR_S122_A_1, INSTTTNL_SCTR_S122_A_2)
+or MLTLTRL_DVLPMNT_BNK_INDCTR = MLTLTRL_DVLPMNT_BNK_INDCTR_1)
+);",,2026-03-01,9999-12-31
+R_F_18.00.e_R0520,,GEN,FREEBIRD,R_F_18.00.e_R0520,R_F_18.00.e_R0520,Generating F_18.00.e - OFF-BALANCE SHEET EXPOSURES: Other Commitments given: Other financial corporations,"Update DataPointCube
+set
+INSTRMNT_TYP_PRDCT =  TYP_INSTRMNT_930,
+INSTTTNL_SCTR  = INSTTTNL_SCTR_S12
+where
+(
+(
+INSTRMNT_TYP_PRDCT =  TYP_INSTRMNT_1011
+and TYP_CMMTMNT in (TYP_CMMTMNT_6, TYP_CMMTMNT_3, TYP_CMMTMNT_8, TYP_CMMTMNT_2, TYP_CMMTMNT_9, TYP_CMMTMNT_7, TYP_CMMTMNT_5, TYP_CMMTMNT_4)
+and INSTRMNT_RL_TYP in (ABSTRCT_INSTRMNT_RL_TYP_501, ABSTRCT_INSTRMNT_RL_TYP_502)
+)
+or
+CRDT_FCLTY_TYP = TYP_CMMTMNT_21 
+)
+and
+(
+ENTTY_RL_TYP = ENTTY_RL_TYP_28
+and INSTTTNL_SCTR in (INSTTTNL_SCTR_S124, INSTTTNL_SCTR_S128, INSTTTNL_SCTR_S129, INSTTTNL_SCTR_S123, INSTTTNL_SCTR_S127, INSTTTNL_SCTR_S125_I, INSTTTNL_SCTR_S125_C, INSTTTNL_SCTR_S125_A, INSTTTNL_SCTR_S125_E, INSTTTNL_SCTR_S125_D, INSTTTNL_SCTR_S125_B, INSTTTNL_SCTR_S125_W, INSTTTNL_SCTR_S122_B1, INSTTTNL_SCTR_S122_B2)
+);",,2026-03-01,9999-12-31
+R_F_18.00.e_R0530,,GEN,FREEBIRD,R_F_18.00.e_R0530,R_F_18.00.e_R0530,Generating F_18.00.e - OFF-BALANCE SHEET EXPOSURES: Other Commitments given: Non-financial corporations,"Update DataPointCube
+set
+INSTRMNT_TYP_PRDCT =  TYP_INSTRMNT_930,
+INSTTTNL_SCTR = INSTTTNL_SCTR_S11
+where
+(
+(
+INSTRMNT_TYP_PRDCT =  TYP_INSTRMNT_1011
+and TYP_CMMTMNT in (TYP_CMMTMNT_6, TYP_CMMTMNT_3, TYP_CMMTMNT_8, TYP_CMMTMNT_2, TYP_CMMTMNT_9, TYP_CMMTMNT_7, TYP_CMMTMNT_5, TYP_CMMTMNT_4)
+and INSTRMNT_RL_TYP in (ABSTRCT_INSTRMNT_RL_TYP_501, ABSTRCT_INSTRMNT_RL_TYP_502)
+)
+or
+CRDT_FCLTY_TYP = TYP_CMMTMNT_21 
+)
+and
+(
+ENTTY_RL_TYP = ENTTY_RL_TYP_28
+and INSTTTNL_SCTR = INSTTTNL_SCTR_S11
+);",,2026-03-01,9999-12-31
+R_F_18.00.e_R0540,,GEN,FREEBIRD,R_F_18.00.e_R0540,R_F_18.00.e_R0540,Generating F_18.00.e - OFF-BALANCE SHEET EXPOSURES: Other Commitments given: Households,"Update DataPointCube
+set
+INSTRMNT_TYP_PRDCT =  TYP_INSTRMNT_930,
+INSTTTNL_SCTR = INSTTTNL_SCTR_S1_A
+where
+(
+(
+INSTRMNT_TYP_PRDCT =  TYP_INSTRMNT_1011
+and TYP_CMMTMNT in (TYP_CMMTMNT_6, TYP_CMMTMNT_3, TYP_CMMTMNT_8, TYP_CMMTMNT_2, TYP_CMMTMNT_9, TYP_CMMTMNT_7, TYP_CMMTMNT_5, TYP_CMMTMNT_4)
+and INSTRMNT_RL_TYP in (ABSTRCT_INSTRMNT_RL_TYP_501, ABSTRCT_INSTRMNT_RL_TYP_502)
+)
+or
+CRDT_FCLTY_TYP = TYP_CMMTMNT_21 
+)
+and
+(
+ENTTY_RL_TYP = ENTTY_RL_TYP_28
+and INSTTTNL_SCTR in (INSTTTNL_SCTR_S14_A, INSTTTNL_SCTR_S14_B, INSTTTNL_SCTR_S15)
+);",,2026-03-01,9999-12-31
+R_F_18.00.e_R0550,,GEN,FREEBIRD,R_F_18.00.e_R0550,R_F_18.00.e_R0550,Generating F_18.00.e - OFF-BALANCE SHEET EXPOSURES,"Update DataPointCube -- The following algorithm corresponds to SUM(R0340, R0410, R0480)
+set
+INSTRMNT_TYP_PRDCT = TYP_INSTRMNT_940 -- Loan commitments given, Financial guarantees given, Other commitments given
+where
+(
+(-- Loan commitments given and Other commitments given
+(
+INSTRMNT_TYP_PRDCT = TYP_INSTRMNT_1011
+and TYP_CMMTMNT in  ( TYP_CMMTMNT_1,  TYP_CMMTMNT_6,  TYP_CMMTMNT_3,  TYP_CMMTMNT_8,  TYP_CMMTMNT_2,  TYP_CMMTMNT_9,  TYP_CMMTMNT_7,  TYP_CMMTMNT_5,  TYP_CMMTMNT_4 ) 
+and INSTRMNT_RL_TYP in  ( ABSTRCT_INSTRMNT_RL_TYP_501,  ABSTRCT_INSTRMNT_RL_TYP_502 )
+)
+or
+(
+CRDT_FCLTY_TYP in  ( TYP_CMMTMNT_20,  TYP_CMMTMNT_21 )
+)
+)
+or
+(-- Financial guarantees given
+(
+INSTRMNT_TYP_PRDCT in  ( TYP_INSTRMNT_13,  TYP_INSTRMNT_14,  TYP_INSTRMNT_6,  TYP_INSTRMNT_7,  TYP_INSTRMNT_9 )
+or
+(
+INSTRMNT_TYP_PRDCT in  ( TYP_INSTRMNT_5,  TYP_INSTRMNT_8,  TYP_INSTRMNT_10  )
+and TYP_RSK = TYP_RSK_4
+)
+)
+and INSTRMNT_RL_TYP in  ( ABSTRCT_INSTRMNT_RL_TYP_501,  ABSTRCT_INSTRMNT_RL_TYP_502 )
+)
+);",,2026-03-01,9999-12-31
+BIRD_EX_VALUE__F_18.00.e_OL__TYP_INSTRMNT_910_CRDT_FCLTY__NMNL_AMNT,,GEN,FREEBIRD,Populate Nominal amount (NMNL_AMNT) for the TYP_INSTRMNT_910_CRDT_FCLTY slice in report F 18.00.e,NMNL_AMNT,Populate Nominal amount (NMNL_AMNT) for the TYP_INSTRMNT_910_CRDT_FCLTY slice in report F 18.00.e,"	@lineage(dependencies={""CRDT_FCLTY.NMNL_AMNT""})
+	def NMNL_AMNT(self):
+		return self.CRDT_FCLTY.NMNL_AMNT
+",,,
+BIRD_EX_VALUE__F_18.00.e_OL__TYP_INSTRMNT_910_CRDT_FCLTY__IMPRMNT_STTS,,GEN,FREEBIRD,Populate Impairment status (IMPRMNT_STTS) for the TYP_INSTRMNT_910_CRDT_FCLTY slice in report F 18.00.e,IMPRMNT_STTS,Populate Impairment status (IMPRMNT_STTS) for the TYP_INSTRMNT_910_CRDT_FCLTY slice in report F 18.00.e,"	@lineage(dependencies={""CRDT_FCLTY.IMPRMNT_STTS""})
+	def IMPRMNT_STTS(self):
+		return self.CRDT_FCLTY.IMPRMNT_STTS
+",,,
+BIRD_EX_VALUE__F_18.00.e_OL__TYP_INSTRMNT_910_CRDT_FCLTY__PRFRMNG_STTS,,GEN,FREEBIRD,Populate Performing status (PRFRMNG_STTS) for the TYP_INSTRMNT_910_CRDT_FCLTY slice in report F 18.00.e,PRFRMNG_STTS,Populate Performing status (PRFRMNG_STTS) for the TYP_INSTRMNT_910_CRDT_FCLTY slice in report F 18.00.e,"	@lineage(dependencies={""CRDT_FCLTY.PRFRMNG_STTS""})
+	def PRFRMNG_STTS(self):
+		return self.CRDT_FCLTY.PRFRMNG_STTS
+",,,
+BIRD_EX_VALUE__F_18.00.e_OL__TYP_INSTRMNT_910_CRDT_FCLTY__DFLT_STTS,,GEN,FREEBIRD,Populate Default status (DFLT_STTS) for the TYP_INSTRMNT_910_CRDT_FCLTY slice in report F 18.00.e,DFLT_STTS,Populate Default status (DFLT_STTS) for the TYP_INSTRMNT_910_CRDT_FCLTY slice in report F 18.00.e,"	@lineage(dependencies={""CRDT_FCLTY.DFLT_STTS_DRVD""})
+	def DFLT_STTS(self):
+		return self.CRDT_FCLTY.DFLT_STTS_DRVD
+",,,
+BIRD_EX_VALUE__F_18.00.e_OL__TYP_INSTRMNT_910_INSTRMNT__NMNL_AMNT,,GEN,FREEBIRD,Populate Nominal amount (NMNL_AMNT) for the TYP_INSTRMNT_910_INSTRMNT slice in report F 18.00.e,NMNL_AMNT,Populate Nominal amount (NMNL_AMNT) for the TYP_INSTRMNT_910_INSTRMNT slice in report F 18.00.e,"	@lineage(dependencies={""INSTRMNT.NMNL_AMNT""})
+	def NMNL_AMNT(self):
+		return self.INSTRMNT.NMNL_AMNT
+",,,
+BIRD_EX_VALUE__F_18.00.e_OL__TYP_INSTRMNT_910_INSTRMNT__INSTRMNT_TYP_PRDCT,,GEN,FREEBIRD,Populate Instrument type by product (INSTRMNT_TYP_PRDCT) for the TYP_INSTRMNT_910_INSTRMNT slice in report F 18.00.e,INSTRMNT_TYP_PRDCT,Populate Instrument type by product (INSTRMNT_TYP_PRDCT) for the TYP_INSTRMNT_910_INSTRMNT slice in report F 18.00.e,"	@lineage(dependencies={""INSTRMNT.INSTRMNT_TYP_PRDCT""})
+	def INSTRMNT_TYP_PRDCT(self):
+		return self.INSTRMNT.INSTRMNT_TYP_PRDCT
+",,,
+BIRD_EX_VALUE__F_18.00.e_OL__TYP_INSTRMNT_910_INSTRMNT__INSTTTNL_SCTR,,GEN,FREEBIRD,Populate Institutional sector (INSTTTNL_SCTR) for the TYP_INSTRMNT_910_INSTRMNT slice in report F 18.00.e,INSTTTNL_SCTR,Populate Institutional sector (INSTTTNL_SCTR) for the TYP_INSTRMNT_910_INSTRMNT slice in report F 18.00.e,"	@lineage(dependencies={""PRTY.INSTTTNL_SCTR""})
+	def INSTTTNL_SCTR(self):
+		return self.PRTY.INSTTTNL_SCTR
+",,,
+BIRD_EX_VALUE__F_18.00.e_OL__TYP_INSTRMNT_920_INSTRMNT__NMNL_AMNT,,GEN,FREEBIRD,Populate Nominal amount (NMNL_AMNT) for the TYP_INSTRMNT_920_INSTRMNT slice in report F 18.00.e,NMNL_AMNT,Populate Nominal amount (NMNL_AMNT) for the TYP_INSTRMNT_920_INSTRMNT slice in report F 18.00.e,"	@lineage(dependencies={""INSTRMNT.NMNL_AMNT""})
+	def NMNL_AMNT(self):
+		return self.INSTRMNT.NMNL_AMNT
+",,,
+BIRD_EX_VALUE__F_18.00.e_OL__TYP_INSTRMNT_920_INSTRMNT__INSTRMNT_TYP_PRDCT,,GEN,FREEBIRD,Populate Instrument type by product (INSTRMNT_TYP_PRDCT) for the TYP_INSTRMNT_920_INSTRMNT slice in report F 18.00.e,INSTRMNT_TYP_PRDCT,Populate Instrument type by product (INSTRMNT_TYP_PRDCT) for the TYP_INSTRMNT_920_INSTRMNT slice in report F 18.00.e,"	@lineage(dependencies={""INSTRMNT.INSTRMNT_TYP_PRDCT""})
+	def INSTRMNT_TYP_PRDCT(self):
+		return self.INSTRMNT.INSTRMNT_TYP_PRDCT
+",,,
+BIRD_EX_VALUE__F_18.00.e_OL__TYP_INSTRMNT_920_INSTRMNT__INSTTTNL_SCTR,,GEN,FREEBIRD,Populate Institutional sector (INSTTTNL_SCTR) for the TYP_INSTRMNT_920_INSTRMNT slice in report F 18.00.e,INSTTTNL_SCTR,Populate Institutional sector (INSTTTNL_SCTR) for the TYP_INSTRMNT_920_INSTRMNT slice in report F 18.00.e,"	@lineage(dependencies={""PRTY.INSTTTNL_SCTR""})
+	def INSTTTNL_SCTR(self):
+		return self.PRTY.INSTTTNL_SCTR
+",,,
+BIRD_EX_VALUE__F_18.00.e_OL__TYP_INSTRMNT_930_INSTRMNT__NMNL_AMNT,,GEN,FREEBIRD,Populate Nominal amount (NMNL_AMNT) for the TYP_INSTRMNT_930_INSTRMNT slice in report F 18.00.e,NMNL_AMNT,Populate Nominal amount (NMNL_AMNT) for the TYP_INSTRMNT_930_INSTRMNT slice in report F 18.00.e,"	@lineage(dependencies={""INSTRMNT.NMNL_AMNT""})
+	def NMNL_AMNT(self):
+		return self.INSTRMNT.NMNL_AMNT
+",,,
+BIRD_EX_VALUE__F_18.00.e_OL__TYP_INSTRMNT_930_INSTRMNT__INSTRMNT_TYP_PRDCT,,GEN,FREEBIRD,Populate Instrument type by product (INSTRMNT_TYP_PRDCT) for the TYP_INSTRMNT_930_INSTRMNT slice in report F 18.00.e,INSTRMNT_TYP_PRDCT,Populate Instrument type by product (INSTRMNT_TYP_PRDCT) for the TYP_INSTRMNT_930_INSTRMNT slice in report F 18.00.e,"	@lineage(dependencies={""INSTRMNT.INSTRMNT_TYP_PRDCT""})
+	def INSTRMNT_TYP_PRDCT(self):
+		return self.INSTRMNT.INSTRMNT_TYP_PRDCT
+",,,
+BIRD_EX_VALUE__F_18.00.e_OL__TYP_INSTRMNT_930_INSTRMNT__INSTTTNL_SCTR,,GEN,FREEBIRD,Populate Institutional sector (INSTTTNL_SCTR) for the TYP_INSTRMNT_930_INSTRMNT slice in report F 18.00.e,INSTTTNL_SCTR,Populate Institutional sector (INSTTTNL_SCTR) for the TYP_INSTRMNT_930_INSTRMNT slice in report F 18.00.e,"	@lineage(dependencies={""PRTY.INSTTTNL_SCTR""})
+	def INSTTTNL_SCTR(self):
+		return self.PRTY.INSTTTNL_SCTR
+",,,
+BIRD_EX_VALUE__F_18.00.e_OL__TYP_INSTRMNT_940_CRDT_FCLTY__NMNL_AMNT,,GEN,FREEBIRD,Populate Nominal amount (NMNL_AMNT) for the TYP_INSTRMNT_940_CRDT_FCLTY slice in report F 18.00.e,NMNL_AMNT,Populate Nominal amount (NMNL_AMNT) for the TYP_INSTRMNT_940_CRDT_FCLTY slice in report F 18.00.e,"	@lineage(dependencies={""CRDT_FCLTY.NMNL_AMNT""})
+	def NMNL_AMNT(self):
+		return self.CRDT_FCLTY.NMNL_AMNT
+",,,
+BIRD_EX_VALUE__F_18.00.e_OL__TYP_INSTRMNT_940_CRDT_FCLTY__IMPRMNT_STTS,,GEN,FREEBIRD,Populate Impairment status (IMPRMNT_STTS) for the TYP_INSTRMNT_940_CRDT_FCLTY slice in report F 18.00.e,IMPRMNT_STTS,Populate Impairment status (IMPRMNT_STTS) for the TYP_INSTRMNT_940_CRDT_FCLTY slice in report F 18.00.e,"	@lineage(dependencies={""CRDT_FCLTY.IMPRMNT_STTS""})
+	def IMPRMNT_STTS(self):
+		return self.CRDT_FCLTY.IMPRMNT_STTS
+",,,
+BIRD_EX_VALUE__F_18.00.e_OL__TYP_INSTRMNT_940_CRDT_FCLTY__PRFRMNG_STTS,,GEN,FREEBIRD,Populate Performing status (PRFRMNG_STTS) for the TYP_INSTRMNT_940_CRDT_FCLTY slice in report F 18.00.e,PRFRMNG_STTS,Populate Performing status (PRFRMNG_STTS) for the TYP_INSTRMNT_940_CRDT_FCLTY slice in report F 18.00.e,"	@lineage(dependencies={""CRDT_FCLTY.PRFRMNG_STTS""})
+	def PRFRMNG_STTS(self):
+		return self.CRDT_FCLTY.PRFRMNG_STTS
+",,,
+BIRD_EX_VALUE__F_18.00.e_OL__TYP_INSTRMNT_940_CRDT_FCLTY__DFLT_STTS,,GEN,FREEBIRD,Populate Default status (DFLT_STTS) for the TYP_INSTRMNT_940_CRDT_FCLTY slice in report F 18.00.e,DFLT_STTS,Populate Default status (DFLT_STTS) for the TYP_INSTRMNT_940_CRDT_FCLTY slice in report F 18.00.e,"	@lineage(dependencies={""CRDT_FCLTY.DFLT_STTS_DRVD""})
+	def DFLT_STTS(self):
+		return self.CRDT_FCLTY.DFLT_STTS_DRVD
+",,,
+BIRD_EX_VALUE__F_18.00.e_OL__TYP_INSTRMNT_940_INSTRMNT__NMNL_AMNT,,GEN,FREEBIRD,Populate Nominal amount (NMNL_AMNT) for the TYP_INSTRMNT_940_INSTRMNT slice in report F 18.00.e,NMNL_AMNT,Populate Nominal amount (NMNL_AMNT) for the TYP_INSTRMNT_940_INSTRMNT slice in report F 18.00.e,"	@lineage(dependencies={""INSTRMNT.NMNL_AMNT""})
+	def NMNL_AMNT(self):
+		return self.INSTRMNT.NMNL_AMNT
+",,,
+BIRD_EX_VALUE__F_18.00.e_OL__TYP_INSTRMNT_940_INSTRMNT__INSTRMNT_TYP_PRDCT,,GEN,FREEBIRD,Populate Instrument type by product (INSTRMNT_TYP_PRDCT) for the TYP_INSTRMNT_940_INSTRMNT slice in report F 18.00.e,INSTRMNT_TYP_PRDCT,Populate Instrument type by product (INSTRMNT_TYP_PRDCT) for the TYP_INSTRMNT_940_INSTRMNT slice in report F 18.00.e,"	@lineage(dependencies={""INSTRMNT.INSTRMNT_TYP_PRDCT""})
+	def INSTRMNT_TYP_PRDCT(self):
+		return self.INSTRMNT.INSTRMNT_TYP_PRDCT
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0340_C0010_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0340, column 0010 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0340, column 0010 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0340_C0020_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0340, column 0020 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0340, column 0020 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0340_C0056_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0340, column 0056 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0340, column 0056 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0340_C0057_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0340, column 0057 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0340, column 0057 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0340_C0058_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0340, column 0058 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0340, column 0058 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0340_C0060_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0340, column 0060 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0340, column 0060 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0340_C0109_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0340, column 0109 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0340, column 0109 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0340_C0110_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0340, column 0110 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0340, column 0110 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0340_C0121_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0340, column 0121 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0340, column 0121 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0340_C0900_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0340, column 0900 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0340, column 0900 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0350_C0010_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0350, column 0010 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0350, column 0010 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0350_C0020_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0350, column 0020 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0350, column 0020 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0350_C0056_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0350, column 0056 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0350, column 0056 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0350_C0057_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0350, column 0057 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0350, column 0057 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0350_C0058_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0350, column 0058 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0350, column 0058 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0350_C0060_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0350, column 0060 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0350, column 0060 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0350_C0109_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0350, column 0109 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0350, column 0109 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0350_C0110_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0350, column 0110 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0350, column 0110 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0350_C0121_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0350, column 0121 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0350, column 0121 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0350_C0900_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0350, column 0900 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0350, column 0900 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0360_C0010_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0360, column 0010 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0360, column 0010 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0360_C0020_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0360, column 0020 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0360, column 0020 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0360_C0056_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0360, column 0056 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0360, column 0056 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0360_C0057_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0360, column 0057 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0360, column 0057 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0360_C0058_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0360, column 0058 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0360, column 0058 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0360_C0060_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0360, column 0060 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0360, column 0060 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0360_C0109_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0360, column 0109 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0360, column 0109 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0360_C0110_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0360, column 0110 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0360, column 0110 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0360_C0121_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0360, column 0121 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0360, column 0121 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0360_C0900_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0360, column 0900 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0360, column 0900 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0370_C0010_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0370, column 0010 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0370, column 0010 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0370_C0020_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0370, column 0020 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0370, column 0020 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0370_C0056_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0370, column 0056 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0370, column 0056 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0370_C0057_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0370, column 0057 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0370, column 0057 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0370_C0058_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0370, column 0058 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0370, column 0058 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0370_C0060_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0370, column 0060 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0370, column 0060 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0370_C0109_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0370, column 0109 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0370, column 0109 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0370_C0110_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0370, column 0110 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0370, column 0110 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0370_C0121_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0370, column 0121 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0370, column 0121 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0370_C0900_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0370, column 0900 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0370, column 0900 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0380_C0010_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0380, column 0010 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0380, column 0010 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0380_C0020_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0380, column 0020 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0380, column 0020 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0380_C0056_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0380, column 0056 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0380, column 0056 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0380_C0057_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0380, column 0057 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0380, column 0057 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0380_C0058_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0380, column 0058 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0380, column 0058 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0380_C0060_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0380, column 0060 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0380, column 0060 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0380_C0109_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0380, column 0109 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0380, column 0109 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0380_C0110_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0380, column 0110 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0380, column 0110 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0380_C0121_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0380, column 0121 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0380, column 0121 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0380_C0900_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0380, column 0900 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0380, column 0900 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0390_C0010_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0390, column 0010 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0390, column 0010 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0390_C0020_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0390, column 0020 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0390, column 0020 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0390_C0056_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0390, column 0056 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0390, column 0056 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0390_C0057_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0390, column 0057 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0390, column 0057 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0390_C0058_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0390, column 0058 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0390, column 0058 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0390_C0060_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0390, column 0060 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0390, column 0060 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0390_C0109_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0390, column 0109 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0390, column 0109 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0390_C0110_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0390, column 0110 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0390, column 0110 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0390_C0121_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0390, column 0121 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0390, column 0121 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0390_C0900_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0390, column 0900 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0390, column 0900 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0400_C0010_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0400, column 0010 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0400, column 0010 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0400_C0020_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0400, column 0020 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0400, column 0020 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0400_C0056_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0400, column 0056 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0400, column 0056 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0400_C0057_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0400, column 0057 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0400, column 0057 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0400_C0058_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0400, column 0058 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0400, column 0058 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0400_C0060_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0400, column 0060 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0400, column 0060 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0400_C0109_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0400, column 0109 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0400, column 0109 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0400_C0110_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0400, column 0110 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0400, column 0110 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0400_C0121_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0400, column 0121 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0400, column 0121 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0400_C0900_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0400, column 0900 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0400, column 0900 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_910_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_910_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0410_C0010_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0410, column 0010 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0410, column 0010 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_920_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0410_C0020_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0410, column 0020 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0410, column 0020 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_920_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0410_C0056_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0410, column 0056 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0410, column 0056 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_920_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0410_C0057_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0410, column 0057 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0410, column 0057 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_920_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0410_C0058_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0410, column 0058 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0410, column 0058 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_920_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0410_C0060_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0410, column 0060 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0410, column 0060 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_920_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0410_C0109_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0410, column 0109 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0410, column 0109 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_920_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0410_C0110_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0410, column 0110 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0410, column 0110 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_920_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0410_C0121_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0410, column 0121 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0410, column 0121 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_920_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0410_C0900_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0410, column 0900 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0410, column 0900 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_920_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0420_C0010_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0420, column 0010 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0420, column 0010 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_920_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0420_C0020_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0420, column 0020 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0420, column 0020 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_920_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0420_C0056_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0420, column 0056 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0420, column 0056 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_920_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0420_C0057_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0420, column 0057 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0420, column 0057 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_920_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0420_C0058_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0420, column 0058 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0420, column 0058 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_920_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0420_C0060_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0420, column 0060 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0420, column 0060 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_920_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0420_C0109_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0420, column 0109 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0420, column 0109 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_920_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0420_C0110_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0420, column 0110 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0420, column 0110 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_920_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0420_C0121_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0420, column 0121 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0420, column 0121 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_920_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0420_C0900_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0420, column 0900 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0420, column 0900 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_920_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0430_C0010_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0430, column 0010 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0430, column 0010 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_920_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0430_C0020_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0430, column 0020 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0430, column 0020 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_920_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0430_C0056_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0430, column 0056 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0430, column 0056 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_920_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0430_C0057_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0430, column 0057 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0430, column 0057 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_920_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0430_C0058_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0430, column 0058 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0430, column 0058 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_920_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0430_C0060_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0430, column 0060 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0430, column 0060 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_920_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0430_C0109_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0430, column 0109 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0430, column 0109 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_920_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0430_C0110_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0430, column 0110 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0430, column 0110 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_920_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0430_C0121_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0430, column 0121 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0430, column 0121 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_920_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0430_C0900_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0430, column 0900 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0430, column 0900 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_920_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0440_C0010_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0440, column 0010 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0440, column 0010 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_920_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0440_C0020_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0440, column 0020 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0440, column 0020 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_920_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0440_C0056_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0440, column 0056 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0440, column 0056 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_920_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0440_C0057_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0440, column 0057 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0440, column 0057 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_920_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0440_C0058_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0440, column 0058 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0440, column 0058 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_920_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0440_C0060_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0440, column 0060 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0440, column 0060 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_920_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0440_C0109_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0440, column 0109 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0440, column 0109 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_920_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0440_C0110_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0440, column 0110 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0440, column 0110 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_920_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0440_C0121_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0440, column 0121 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0440, column 0121 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_920_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0440_C0900_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0440, column 0900 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0440, column 0900 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_920_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0450_C0010_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0450, column 0010 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0450, column 0010 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_920_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0450_C0020_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0450, column 0020 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0450, column 0020 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_920_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0450_C0056_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0450, column 0056 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0450, column 0056 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_920_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0450_C0057_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0450, column 0057 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0450, column 0057 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_920_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0450_C0058_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0450, column 0058 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0450, column 0058 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_920_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0450_C0060_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0450, column 0060 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0450, column 0060 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_920_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0450_C0109_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0450, column 0109 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0450, column 0109 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_920_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0450_C0110_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0450, column 0110 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0450, column 0110 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_920_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0450_C0121_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0450, column 0121 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0450, column 0121 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_920_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0450_C0900_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0450, column 0900 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0450, column 0900 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_920_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0460_C0010_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0460, column 0010 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0460, column 0010 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_920_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0460_C0020_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0460, column 0020 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0460, column 0020 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_920_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0460_C0056_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0460, column 0056 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0460, column 0056 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_920_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0460_C0057_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0460, column 0057 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0460, column 0057 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_920_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0460_C0058_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0460, column 0058 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0460, column 0058 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_920_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0460_C0060_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0460, column 0060 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0460, column 0060 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_920_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0460_C0109_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0460, column 0109 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0460, column 0109 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_920_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0460_C0110_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0460, column 0110 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0460, column 0110 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_920_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0460_C0121_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0460, column 0121 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0460, column 0121 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_920_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0460_C0900_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0460, column 0900 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0460, column 0900 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_920_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0470_C0010_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0470, column 0010 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0470, column 0010 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_920_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0470_C0020_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0470, column 0020 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0470, column 0020 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_920_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0470_C0056_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0470, column 0056 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0470, column 0056 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_920_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0470_C0057_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0470, column 0057 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0470, column 0057 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_920_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0470_C0058_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0470, column 0058 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0470, column 0058 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_920_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0470_C0060_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0470, column 0060 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0470, column 0060 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_920_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0470_C0109_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0470, column 0109 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0470, column 0109 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_920_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0470_C0110_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0470, column 0110 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0470, column 0110 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_920_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0470_C0121_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0470, column 0121 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0470, column 0121 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_920_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0470_C0900_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0470, column 0900 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0470, column 0900 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_920_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0480_C0010_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0480, column 0010 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0480, column 0010 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_930_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0480_C0020_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0480, column 0020 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0480, column 0020 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_930_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0480_C0056_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0480, column 0056 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0480, column 0056 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_930_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0480_C0057_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0480, column 0057 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0480, column 0057 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_930_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0480_C0058_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0480, column 0058 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0480, column 0058 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_930_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0480_C0060_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0480, column 0060 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0480, column 0060 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_930_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0480_C0109_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0480, column 0109 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0480, column 0109 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_930_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0480_C0110_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0480, column 0110 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0480, column 0110 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_930_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0480_C0121_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0480, column 0121 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0480, column 0121 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_930_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0480_C0900_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0480, column 0900 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0480, column 0900 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_930_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0490_C0010_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0490, column 0010 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0490, column 0010 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_930_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0490_C0020_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0490, column 0020 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0490, column 0020 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_930_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0490_C0056_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0490, column 0056 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0490, column 0056 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_930_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0490_C0057_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0490, column 0057 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0490, column 0057 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_930_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0490_C0058_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0490, column 0058 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0490, column 0058 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_930_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0490_C0060_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0490, column 0060 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0490, column 0060 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_930_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0490_C0109_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0490, column 0109 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0490, column 0109 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_930_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0490_C0110_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0490, column 0110 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0490, column 0110 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_930_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0490_C0121_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0490, column 0121 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0490, column 0121 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_930_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0490_C0900_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0490, column 0900 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0490, column 0900 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_930_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0500_C0010_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0500, column 0010 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0500, column 0010 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_930_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0500_C0020_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0500, column 0020 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0500, column 0020 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_930_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0500_C0056_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0500, column 0056 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0500, column 0056 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_930_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0500_C0057_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0500, column 0057 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0500, column 0057 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_930_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0500_C0058_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0500, column 0058 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0500, column 0058 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_930_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0500_C0060_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0500, column 0060 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0500, column 0060 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_930_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0500_C0109_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0500, column 0109 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0500, column 0109 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_930_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0500_C0110_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0500, column 0110 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0500, column 0110 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_930_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0500_C0121_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0500, column 0121 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0500, column 0121 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_930_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0500_C0900_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0500, column 0900 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0500, column 0900 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_930_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0510_C0010_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0510, column 0010 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0510, column 0010 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_930_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0510_C0020_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0510, column 0020 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0510, column 0020 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_930_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0510_C0056_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0510, column 0056 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0510, column 0056 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_930_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0510_C0057_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0510, column 0057 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0510, column 0057 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_930_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0510_C0058_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0510, column 0058 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0510, column 0058 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_930_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0510_C0060_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0510, column 0060 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0510, column 0060 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_930_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0510_C0109_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0510, column 0109 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0510, column 0109 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_930_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0510_C0110_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0510, column 0110 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0510, column 0110 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_930_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0510_C0121_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0510, column 0121 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0510, column 0121 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_930_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0510_C0900_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0510, column 0900 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0510, column 0900 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_930_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0520_C0010_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0520, column 0010 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0520, column 0010 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_930_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0520_C0020_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0520, column 0020 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0520, column 0020 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_930_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0520_C0056_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0520, column 0056 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0520, column 0056 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_930_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0520_C0057_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0520, column 0057 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0520, column 0057 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_930_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0520_C0058_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0520, column 0058 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0520, column 0058 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_930_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0520_C0060_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0520, column 0060 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0520, column 0060 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_930_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0520_C0109_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0520, column 0109 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0520, column 0109 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_930_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0520_C0110_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0520, column 0110 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0520, column 0110 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_930_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0520_C0121_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0520, column 0121 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0520, column 0121 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_930_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0520_C0900_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0520, column 0900 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0520, column 0900 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_930_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0530_C0010_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0530, column 0010 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0530, column 0010 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_930_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0530_C0020_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0530, column 0020 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0530, column 0020 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_930_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0530_C0056_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0530, column 0056 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0530, column 0056 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_930_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0530_C0057_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0530, column 0057 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0530, column 0057 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_930_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0530_C0058_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0530, column 0058 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0530, column 0058 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_930_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0530_C0060_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0530, column 0060 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0530, column 0060 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_930_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0530_C0109_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0530, column 0109 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0530, column 0109 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_930_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0530_C0110_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0530, column 0110 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0530, column 0110 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_930_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0530_C0121_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0530, column 0121 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0530, column 0121 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_930_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0530_C0900_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0530, column 0900 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0530, column 0900 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_930_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0540_C0010_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0540, column 0010 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0540, column 0010 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_930_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0540_C0020_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0540, column 0020 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0540, column 0020 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_930_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0540_C0056_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0540, column 0056 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0540, column 0056 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_930_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0540_C0057_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0540, column 0057 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0540, column 0057 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_930_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0540_C0058_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0540, column 0058 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0540, column 0058 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_930_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0540_C0060_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0540, column 0060 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0540, column 0060 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_930_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0540_C0109_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0540, column 0109 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0540, column 0109 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_930_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0540_C0110_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0540, column 0110 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0540, column 0110 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_930_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0540_C0121_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0540, column 0121 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0540, column 0121 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_930_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0540_C0900_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0540, column 0900 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0540, column 0900 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_930_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0550_C0010_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0550, column 0010 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0550, column 0010 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_940_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_940_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0550_C0020_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0550, column 0020 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0550, column 0020 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_940_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_940_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0550_C0056_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0550, column 0056 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0550, column 0056 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_940_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_940_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0550_C0057_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0550, column 0057 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0550, column 0057 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_940_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_940_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0550_C0058_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0550, column 0058 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0550, column 0058 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_940_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_940_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0550_C0060_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0550, column 0060 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0550, column 0060 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_940_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_940_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0550_C0109_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0550, column 0109 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0550, column 0109 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_940_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_940_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0550_C0110_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0550, column 0110 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0550, column 0110 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_940_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_940_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0550_C0121_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0550, column 0121 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0550, column 0121 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_940_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_940_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_18.00.e_R0550_C0900_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0550, column 0900 (F 18.00.e)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0550, column 0900 (F 18.00.e)","	@lineage(dependencies={""TYP_INSTRMNT_940_CRDT_FCLTY.NMNL_AMNT"", ""TYP_INSTRMNT_940_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_18_00_e_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
